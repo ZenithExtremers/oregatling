@@ -6,8 +6,7 @@ import java.util.Random;
 
 /** いつ・どの照準を・何ミリ秒押すかを決める。Android に依存しない（test/PlannerTest.java で確認）。 */
 final class Planner {
-    static final int WINDOW_MS = 200;   // 1回にまとめて送る長さの上限
-    static final int MAX_BATCH = 10;    // 1つのジェスチャーに入れる押す動作の上限
+    static final int WINDOW_MS = 400;   // 1回にまとめて送る長さの上限
     static final int RELEASE_MS = 8;    // 次に押すまで必ず指を離す時間
 
     static final class Tap {
@@ -39,12 +38,12 @@ final class Planner {
     long nextAt() { return next; }
     int count() { return made; }
 
-    /** now（開始からのミリ秒）以降に押す分をまとめて返す。遅れていたら今から数え直す。 */
-    List<Tap> batch(long now) {
+    /** now（開始からのミリ秒）以降に押す分をまとめて返す。遅れていたら今から数え直す。max は1つのジェスチャーに入れられる数。 */
+    List<Tap> batch(long now, int max) {
         if (next < now) next = now;
         List<Tap> out = new ArrayList<Tap>();
         long first = next;
-        while (!done() && out.size() < MAX_BATCH && (out.isEmpty() || next - first < WINDOW_MS)) {
+        while (!done() && out.size() < max && (out.isEmpty() || next - first < WINDOW_MS)) {
             double f = jitter == 0 ? 1 : 1 + (random.nextDouble() * 2 - 1) * jitter / 100.0;
             int gap = Math.max(16, (int) Math.round(interval * f));
             out.add(new Tap((made / perPoint) % points, next, Math.max(1, Math.min(press, gap - RELEASE_MS))));

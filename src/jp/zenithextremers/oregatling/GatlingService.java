@@ -314,7 +314,7 @@ public final class GatlingService extends AccessibilityService {
 
     private void shoot(final int mine) {
         if (!running || mine != session) return;
-        final List<Planner.Tap> taps = plan.batch(SystemClock.uptimeMillis() - began);
+        final List<Planner.Tap> taps = plan.batch(SystemClock.uptimeMillis() - began, Math.min(20, GestureDescription.getMaxStrokeCount()));
         if (taps.isEmpty()) { stop(fired + "回で終わりました"); return; }
         final long first = taps.get(0).at;
         GestureDescription.Builder g = new GestureDescription.Builder();

@@ -82,7 +82,7 @@ public final class MainActivity extends Activity {
         head("速さ");
         final TextView speed = text(speedText(c.interval), 34, TEAL, true);
         body.addView(speed);
-        final TextView gap = text("間隔 " + ms(c.interval), 15, SUB, false);
+        final TextView gap = text(gapText(), 15, SUB, false);
         body.addView(gap);
         SeekBar bar = new SeekBar(this);
         bar.setMax(SPEEDS.length - 1);
@@ -95,7 +95,7 @@ public final class MainActivity extends Activity {
                 if (!user) return;
                 c.interval = SPEEDS[SPEEDS.length - 1 - p];
                 speed.setText(speedText(c.interval));
-                gap.setText("間隔 " + ms(c.interval));
+                gap.setText(gapText());
             }
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) { save(); }
@@ -214,6 +214,8 @@ public final class MainActivity extends Activity {
     static int num(String s, int lo, int hi) {
         try { return (int) Math.max(lo, Math.min(hi, Long.parseLong(s.trim()))); } catch (NumberFormatException e) { return lo; }
     }
+
+    private String gapText() { return "間隔 " + ms(c.interval) + (c.interval < 50 ? "（機種によって少し遅くなります）" : ""); }
 
     static String speedText(int i) {
         if (i > 1000) return (i % 1000 == 0 ? String.valueOf(i / 1000) : String.format("%.1f", i / 1000f)) + "秒に1回";

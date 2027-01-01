@@ -5,8 +5,8 @@ public class PlannerTest {
     static List<Planner.Tap> run(Planner p, int lag) {
         List<Planner.Tap> all = new ArrayList<Planner.Tap>(); long now = 0;
         while (!p.done() && all.size() < 100000) {
-            List<Planner.Tap> b = p.batch(now); if (b.isEmpty()) break;
-            ok(b.size() <= 10, "batch"); all.addAll(b);
+            List<Planner.Tap> b = p.batch(now, 20); if (b.isEmpty()) break;
+            ok(b.size() <= 20, "batch"); all.addAll(b);
             Planner.Tap l = b.get(b.size() - 1); now = Math.max(p.nextAt(), l.at + l.press + lag);
         }
         for (int i = 1; i < all.size(); i++) ok(all.get(i).at > all.get(i - 1).at + all.get(i - 1).press, "overlap " + i);
@@ -23,7 +23,7 @@ public class PlannerTest {
         for (Planner.Tap t : run(new Planner(100, 20, 2, 3, 0, 8, 0, new Random()), 5)) s.append(t.point);
         ok(s.toString().equals("00112200"), s.toString());
         Planner p = new Planner(20, 10, 1, 4, 0, 30, 0, new Random());
-        p.batch(0); p.undo(7); ok(p.count() == 3 && p.batch(500).get(0).point == 3, "undo");
+        p.batch(0, 10); p.undo(7); ok(p.count() == 3 && p.batch(500, 10).get(0).point == 3, "undo");
         System.out.println("OK");
     }
 }
