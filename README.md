@@ -7,6 +7,6 @@ Android 用の連射ツール。照準を置いた場所を自動で連打しま
 - 止め方：■に触れる／音量ダウン／画面を消す
 - 画面の中身は読み取りません。通信もしません（権限なし）
 
-APK は [Releases](https://github.com/ZenithExtremers/oregatling/releases/latest) から入れます。Android 8.0 以降。
+APK：[oregatling.apk をダウンロード](https://github.com/ZenithExtremers/oregatling/raw/main/oregatling.apk)。Android 8.0 以降。
 
 オンラインゲームでは、規約違反で利用停止になることがあります。

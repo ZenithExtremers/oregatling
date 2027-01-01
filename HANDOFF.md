@@ -8,4 +8,5 @@
 - 座標は窓の位置でなく `getLocationOnScreen` で取る（カメラ穴のぶんずれるため）
 - push のたびに GitHub Actions がエミュレーター（API 34・36）で連打・停止を確認し、画像と記録を `test-results` ブランチへ入れる
 - 版を上げるときは `AndroidManifest.xml` の versionCode と versionName を両方上げる
-- 署名鍵はリポジトリに入れない。前と同じ鍵で署名しないと上書き更新できない
+- 署名鍵（oregatling-signing-key.zip）はナギが持っている。リポジトリに入れない。前と同じ鍵で署名しないと上書き更新できないので、新しい版を作るときは鍵のファイルをもらう
+- 配る APK はリポジトリ直下の `oregatling.apk`（手元で署名して置きかえる）
