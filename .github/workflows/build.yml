@@ -1,0 +1,46 @@
+name: build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        api: [34, 36]
+    steps:
+      - uses: actions/checkout@v4
+      - name: APK（テスト用の使い捨ての鍵で署名）
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq aapt apksigner zipalign dalvik-exchange libandroid-23-java android-framework-res
+          keytool -genkeypair -keystore /tmp/t.jks -storepass testtest -alias key -keyalg RSA -keysize 2048 -validity 30 -dname CN=test
+          KEYSTORE=/tmp/t.jks KEYPASS=testtest ./build.sh
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: 仮想スマホで連打させる
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash test/emulator.sh ${{ matrix.api }}
+      - name: 結果を test-results ブランチへ
+        if: always()
+        run: |
+          mkdir -p shots && mv shots /tmp/shots
+          git config user.name ci && git config user.email ci@users.noreply.github.com
+          git fetch origin test-results && git checkout -f test-results || git checkout --orphan test-results
+          git rm -rfq --cached . || true
+          mkdir -p api${{ matrix.api }} && cp -r /tmp/shots/. api${{ matrix.api }}/
+          git add -f $(ls -d api*/) && git commit -qm "api ${{ matrix.api }}" && git push -q origin test-results
