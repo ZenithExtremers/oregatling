@@ -24,7 +24,9 @@ phase() { # $1 = 設定
   adb shell chown -R $own:$own $dir; adb shell restorecon -R $dir
   adb logcat -c; adb shell settings delete secure enabled_accessibility_services >/dev/null; sleep 1
   adb shell settings put secure enabled_accessibility_services $SVC; adb shell settings put secure accessibility_enabled 1
-  for _ in $(seq 20); do logs | grep -q connected && break; sleep 1; done; sleep 1; adb logcat -c
+  for n in $(seq 30); do logs | grep -q connected && break; sleep 1
+    if [ $((n % 8)) = 0 ]; then echo "  補助を入れ直す"; adb shell settings delete secure enabled_accessibility_services >/dev/null; sleep 2; adb shell settings put secure enabled_accessibility_services $SVC; adb shell settings put secure accessibility_enabled 1; fi
+  done; sleep 1; adb logcat -c
 }
 echo "== 1 補助オフの画面"; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 1_off
 echo "== 2 補助オンの画面"; phase '{}'; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3; shot 2_on
