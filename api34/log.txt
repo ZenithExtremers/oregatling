@@ -1,0 +1,63 @@
+restarting adbd as root
+screen 1080 x 2400 density 420 play 991 673
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 3025 ms
+== 1 補助オフの画面
+== 2 補助オンの画面
+/tmp/p.xml: 1 file pushed, 0 skipped. 0.9 MB/s (79 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+== 3 毎秒10回、■で停止
+test/emulator.sh: line 7: [: : integer expression expected
+FAIL 10回/秒で数十回
+FAIL 止まったまま
+== 4 毎秒50回、300回で自動停止
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.3 MB/s (167 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+FAIL 300回で停止
+FAIL 300回届いた
+== 5 時間で停止＋ばらつき
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.9 MB/s (170 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+01-01 15:22:31.689  5846  5846 I Oregatling: start interval=100 points=1
+01-01 15:22:32.940  5846  5846 I Oregatling: hits=10 rate=10
+01-01 15:22:33.940  5846  5846 I Oregatling: hits=20 rate=11
+01-01 15:22:34.939  5846  5846 I Oregatling: hits=30 rate=10
+01-01 15:22:35.941  5846  5846 I Oregatling: hits=40 rate=10
+01-01 15:22:36.940  5846  5846 I Oregatling: hits=50 rate=11
+test/emulator.sh: line 7: [: : integer expression expected
+FAIL 3秒で約30回
+== 6 音量ダウンで停止
+/tmp/p.xml: 1 file pushed, 0 skipped. 0.8 MB/s (79 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+01-01 15:22:45.916  6127  6127 I Oregatling: start interval=100 points=1
+01-01 15:22:47.167  6127  6127 I Oregatling: hits=10 rate=10
+01-01 15:22:48.169  6127  6127 I Oregatling: hits=20 rate=10
+01-01 15:22:49.170  6127  6127 I Oregatling: hits=30 rate=10
+FAIL 音量ダウン
+== 7 ほかのアプリの上で複数の照準
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.5 MB/s (110 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+01-01 15:23:06.789  6326  6326 I Oregatling: start interval=100 points=3
+01-01 15:23:11.651  6326  6326 I Oregatling: stop fired=44 ms=4511
+OK   3か所で連打
+== 落ちた記録
+OK   落ちていない
+RESULT 1
