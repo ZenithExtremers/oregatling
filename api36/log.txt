@@ -3,10 +3,10 @@ Serving...
 All files should be loaded. Notifying the device.
 Performing Incremental Install
 Success
-Install command complete in 7915 ms
+Install command complete in 3995 ms
 == 1 補助オフの画面
 == 2 補助オンの画面
-/tmp/p.xml: 1 file pushed, 0 skipped. 1.2 MB/s (79 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.0 MB/s (79 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
@@ -14,166 +14,116 @@ SELinux: Loaded file context from:
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
 == 3 毎秒10回、■で停止
-01-01 15:38:22.350  2896  2896 I Oregatling: start interval=100 points=1
-01-01 15:38:23.624  2896  2896 I Oregatling: hits=10 rate=10
-01-01 15:38:24.689  2896  2896 I Oregatling: hits=20 rate=10
-01-01 15:38:25.641  2896  2896 I Oregatling: hits=30 rate=11
-01-01 15:38:26.651  2896  2896 I Oregatling: hits=40 rate=10
-01-01 15:38:28.210  2896  2896 I Oregatling: hits=50 rate=5
-01-01 15:38:29.228  2896  2896 I Oregatling: hits=60 rate=10
-01-01 15:38:29.574  2896  2896 I Oregatling: stop fired=62 ms=6873
+01-01 15:57:02.950  2885  2885 I Oregatling: start interval=100 points=1
+01-01 15:57:04.229  2885  2885 I Oregatling: hits=10 rate=10
+01-01 15:57:05.211  2885  2885 I Oregatling: hits=20 rate=11
+01-01 15:57:06.209  2885  2885 I Oregatling: hits=30 rate=11
+01-01 15:57:07.209  2885  2885 I Oregatling: hits=40 rate=10
+01-01 15:57:08.204  2885  2885 I Oregatling: hits=50 rate=11
+01-01 15:57:09.597  2885  2885 I Oregatling: stop fired=56 ms=6298
+01-01 15:57:09.675  2885  2885 I Oregatling: hits=60 rate=7
 OK   10回/秒で数十回
 OK   止まったまま
 == 4 毎秒50回、300回で自動停止
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.6 MB/s (167 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.8 MB/s (167 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/product/etc/selinux/product_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
-01-01 15:38:45.947  4110  4110 I Oregatling: start interval=20 points=1
-01-01 15:38:46.493  4110  4110 I Oregatling: hits=10 rate=10
-01-01 15:38:46.867  4110  4110 I Oregatling: hits=20 rate=20
-01-01 15:38:47.093  4110  4110 I Oregatling: hits=30 rate=30
-01-01 15:38:47.356  4110  4110 I Oregatling: hits=40 rate=37
-01-01 15:38:47.928  4110  4110 I Oregatling: hits=50 rate=29
-01-01 15:38:48.242  4110  4110 I Oregatling: hits=60 rate=27
-01-01 15:38:48.478  4110  4110 I Oregatling: hits=70 rate=27
-01-01 15:38:48.768  4110  4110 I Oregatling: hits=80 rate=33
-01-01 15:38:49.007  4110  4110 I Oregatling: hits=90 rate=40
-01-01 15:38:49.251  4110  4110 I Oregatling: hits=100 rate=40
-01-01 15:38:49.461  4110  4110 I Oregatling: hits=110 rate=41
-01-01 15:38:49.690  4110  4110 I Oregatling: hits=120 rate=45
-01-01 15:38:49.950  4110  4110 I Oregatling: hits=130 rate=44
-01-01 15:38:50.196  4110  4110 I Oregatling: hits=140 rate=43
-01-01 15:38:50.470  4110  4110 I Oregatling: hits=150 rate=40
-01-01 15:38:50.721  4110  4110 I Oregatling: hits=160 rate=40
-01-01 15:38:50.965  4110  4110 I Oregatling: hits=170 rate=40
-01-01 15:38:51.234  4110  4110 I Oregatling: hits=180 rate=40
-01-01 15:38:51.462  4110  4110 I Oregatling: hits=190 rate=41
-01-01 15:38:51.746  4110  4110 I Oregatling: hits=200 rate=40
-01-01 15:38:52.037  4110  4110 I Oregatling: hits=210 rate=40
-01-01 15:38:52.275  4110  4110 I Oregatling: hits=220 rate=40
-01-01 15:38:52.527  4110  4110 I Oregatling: hits=230 rate=40
-01-01 15:38:52.774  4110  4110 I Oregatling: hits=240 rate=40
-01-01 15:38:53.055  4110  4110 I Oregatling: hits=250 rate=40
-01-01 15:38:53.294  4110  4110 I Oregatling: hits=260 rate=40
-01-01 15:38:53.536  4110  4110 I Oregatling: hits=270 rate=40
-01-01 15:38:53.762  4110  4110 I Oregatling: hits=280 rate=41
-01-01 15:38:54.018  4110  4110 I Oregatling: hits=290 rate=43
-01-01 15:38:54.275  4110  4110 I Oregatling: hits=300 rate=42
-01-01 15:38:54.304  4110  4110 I Oregatling: stop fired=300 ms=8006
+01-01 15:57:24.921  4132  4132 I Oregatling: start interval=20 points=1
+01-01 15:57:25.459  4132  4132 I Oregatling: hits=10 rate=10
+01-01 15:57:25.681  4132  4132 I Oregatling: hits=20 rate=20
+01-01 15:57:25.903  4132  4132 I Oregatling: hits=30 rate=30
+01-01 15:57:26.103  4132  4132 I Oregatling: hits=40 rate=40
+01-01 15:57:26.381  4132  4132 I Oregatling: hits=50 rate=45
+01-01 15:57:26.609  4132  4132 I Oregatling: hits=60 rate=43
+01-01 15:57:26.834  4132  4132 I Oregatling: hits=70 rate=44
+01-01 15:57:27.035  4132  4132 I Oregatling: hits=80 rate=44
+01-01 15:57:27.313  4132  4132 I Oregatling: hits=90 rate=45
+01-01 15:57:27.496  4132  4132 I Oregatling: hits=100 rate=45
+01-01 15:57:27.735  4132  4132 I Oregatling: hits=110 rate=45
+01-01 15:57:27.942  4132  4132 I Oregatling: hits=120 rate=47
+01-01 15:57:28.229  4132  4132 I Oregatling: hits=130 rate=44
+01-01 15:57:28.613  4132  4132 I Oregatling: hits=140 rate=37
+01-01 15:57:28.842  4132  4132 I Oregatling: hits=150 rate=36
+01-01 15:57:29.056  4132  4132 I Oregatling: hits=160 rate=39
+01-01 15:57:29.353  4132  4132 I Oregatling: hits=170 rate=35
+01-01 15:57:29.551  4132  4132 I Oregatling: hits=180 rate=42
+01-01 15:57:29.803  4132  4132 I Oregatling: hits=190 rate=43
+01-01 15:57:29.989  4132  4132 I Oregatling: hits=200 rate=44
+01-01 15:57:30.258  4132  4132 I Oregatling: hits=210 rate=46
+01-01 15:57:30.458  4132  4132 I Oregatling: hits=220 rate=45
+01-01 15:57:30.740  4132  4132 I Oregatling: hits=230 rate=49
+01-01 15:57:30.909  4132  4132 I Oregatling: hits=240 rate=44
+01-01 15:57:31.140  4132  4132 I Oregatling: hits=250 rate=47
+01-01 15:57:31.342  4132  4132 I Oregatling: hits=260 rate=46
+01-01 15:57:31.561  4132  4132 I Oregatling: hits=270 rate=48
+01-01 15:57:31.764  4132  4132 I Oregatling: hits=280 rate=48
+01-01 15:57:31.999  4132  4132 I Oregatling: hits=290 rate=47
+01-01 15:57:32.194  4132  4132 I Oregatling: hits=300 rate=47
+01-01 15:57:32.207  4132  4132 I Oregatling: stop fired=300 ms=6936
 OK   300回で停止
 OK   300回届いた
 == 5 時間で停止＋ばらつき
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.7 MB/s (170 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 3.1 MB/s (170 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/product/etc/selinux/product_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
-01-01 15:39:07.487  4534  4534 I Oregatling: start interval=100 points=1
-01-01 15:39:08.674  4534  4534 I Oregatling: hits=10 rate=10
-01-01 15:39:09.565  4534  4534 I Oregatling: hits=20 rate=12
-01-01 15:39:10.608  4534  4534 I Oregatling: hits=30 rate=10
-01-01 15:39:10.862  4534  4534 I Oregatling: stop fired=32 ms=3023
+01-01 15:57:46.548  4540  4540 I Oregatling: start interval=100 points=1
+01-01 15:57:47.801  4540  4540 I Oregatling: hits=10 rate=10
+01-01 15:57:48.840  4540  4540 I Oregatling: hits=20 rate=10
+01-01 15:57:49.754  4540  4540 I Oregatling: hits=30 rate=11
+01-01 15:57:49.904  4540  4540 I Oregatling: stop fired=31 ms=3005
 OK   3秒で約30回
 == 6 音量ダウンで停止
-/tmp/p.xml: 1 file pushed, 0 skipped. 1.4 MB/s (79 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.5 MB/s (79 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/product/etc/selinux/product_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
-OK
-01-01 15:39:22.297  4928  4928 I Oregatling: start interval=100 points=1
-01-01 15:39:23.548  4928  4928 I Oregatling: hits=10 rate=10
-01-01 15:39:24.548  4928  4928 I Oregatling: hits=20 rate=10
-01-01 15:39:25.549  4928  4928 I Oregatling: hits=30 rate=10
-01-01 15:39:26.550  4928  4928 I Oregatling: hits=40 rate=10
-FAIL 音量ダウン
+key device /dev/input/event1
+01-01 15:58:00.319  4932  4932 I Oregatling: start interval=100 points=1
+01-01 15:58:01.570  4932  4932 I Oregatling: hits=10 rate=10
+01-01 15:58:02.571  4932  4932 I Oregatling: hits=20 rate=10
+01-01 15:58:03.572  4932  4932 I Oregatling: hits=30 rate=10
+01-01 15:58:03.630  4932  4932 I Oregatling: stop fired=28 ms=2961
+OK   音量ダウン
 == 7 ほかのアプリの上で複数の照準
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.1 MB/s (110 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.8 MB/s (110 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/product/etc/selinux/product_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
-01-01 15:39:43.106  5057  5057 I Oregatling: start interval=100 points=3
-01-01 15:39:47.349  5057  5057 I Oregatling: stop fired=36 ms=3893
+01-01 15:58:21.691  5052  5052 I Oregatling: start interval=100 points=3
+01-01 15:58:25.940  5052  5052 I Oregatling: stop fired=36 ms=3899
 OK   3か所で連打
-== 8 ■で必ず止まるか 間隔100 押し方input
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.3 MB/s (146 bytes in 0.000s)
-SELinux: Loaded file context from:
-		/system/etc/selinux/plat_file_contexts
-		/system_ext/etc/selinux/system_ext_file_contexts
-		/product/etc/selinux/product_file_contexts
-		/vendor/etc/selinux/vendor_file_contexts
-		/odm/etc/selinux/odm_file_contexts
-  3 回目で止まらず
-  もう一度押した後: 01-01 15:40:09.839  5395  5395 I Oregatling: stop fired=24 ms=2377
-  4 回目で止まらず
-  もう一度押した後: 01-01 15:40:15.312  5395  5395 I Oregatling: stop fired=30 ms=3069
-  5 回目で止まらず
-  もう一度押した後: 01-01 15:40:20.488  5395  5395 I Oregatling: stop fired=28 ms=2775
-  7 回目で止まらず
-  もう一度押した後: 01-01 15:40:28.883  5395  5395 I Oregatling: stop fired=32 ms=3175
-  11 回目で止まらず
-  もう一度押した後: 01-01 15:40:42.972  5395  5395 I Oregatling: stop fired=30 ms=2983
-FAIL ■で停止 7/12
 == 8 ■で必ず止まるか 間隔100 押し方hw
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.6 MB/s (146 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.5 MB/s (146 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/product/etc/selinux/product_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
-OK   ■で停止 12/12
-== 8 ■で必ず止まるか 間隔20 押し方input
-/tmp/p.xml: 1 file pushed, 0 skipped. 3.1 MB/s (145 bytes in 0.000s)
-SELinux: Loaded file context from:
-		/system/etc/selinux/plat_file_contexts
-		/system_ext/etc/selinux/system_ext_file_contexts
-		/product/etc/selinux/product_file_contexts
-		/vendor/etc/selinux/vendor_file_contexts
-		/odm/etc/selinux/odm_file_contexts
-  1 回目で止まらず
-  もう一度押した後: 01-01 15:41:45.730  6395  6395 I Oregatling: start interval=20 points=2
-  2 回目で止まらず
-  もう一度押した後: 01-01 15:41:54.029  6395  6395 I Oregatling: stop fired=50 ms=1187
-  3 回目で止まらず
-  もう一度押した後: 01-01 15:41:56.064  6395  6395 I Oregatling: start interval=20 points=2
-  4 回目で止まらず
-  もう一度押した後: 01-01 15:42:04.159  6395  6395 I Oregatling: stop fired=50 ms=1182
-  6 回目で止まらず
-  もう一度押した後: 01-01 15:42:09.299  6395  6395 I Oregatling: start interval=20 points=2
-  7 回目で止まらず
-  もう一度押した後: 01-01 15:42:16.078  6395  6395 I Oregatling: start interval=20 points=2
-  8 回目で止まらず
-  もう一度押した後: 01-01 15:42:16.078  6395  6395 I Oregatling: start interval=20 points=2
-  9 回目で止まらず
-  もう一度押した後: 01-01 15:42:26.318  6395  6395 I Oregatling: start interval=20 points=2
-  10 回目で止まらず
-  もう一度押した後: 01-01 15:42:32.530  6395  6395 I Oregatling: stop fired=290 ms=5862
-  11 回目で止まらず
-  もう一度押した後: 01-01 15:42:37.868  6395  6395 I Oregatling: stop fired=140 ms=2947
-  12 回目で止まらず
-  もう一度押した後: 01-01 15:42:42.922  6395  6395 I Oregatling: stop fired=130 ms=2658
-FAIL ■で停止 1/12
+OK   ■で停止 20/20
 == 8 ■で必ず止まるか 間隔20 押し方hw
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.1 MB/s (145 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.9 MB/s (145 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/product/etc/selinux/product_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 		/odm/etc/selinux/odm_file_contexts
-OK   ■で停止 12/12
+OK   ■で停止 20/20
 == 落ちた記録
 OK   落ちていない
-RESULT 1
+RESULT 0
