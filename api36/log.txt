@@ -1,0 +1,90 @@
+screen 1080 x 2400 density 420 play 991 673
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 6627 ms
+== 1 補助オフの画面
+== 2 補助オンの画面
+/tmp/p.xml: 1 file pushed, 0 skipped. 0.8 MB/s (79 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+== 3 毎秒10回、■で停止
+01-01 15:25:56.349  2675  2675 I Oregatling: start interval=100 points=1
+01-01 15:25:57.727  2675  2675 I Oregatling: hits=10 rate=10
+01-01 15:25:59.039  2675  2675 I Oregatling: hits=20 rate=8
+01-01 15:26:00.231  2675  2675 I Oregatling: hits=30 rate=8
+01-01 15:26:01.282  2675  2675 I Oregatling: hits=40 rate=10
+01-01 15:26:02.322  2675  2675 I Oregatling: hits=50 rate=10
+01-01 15:26:03.516  2675  2675 I Oregatling: stop fired=58 ms=6816
+OK   10回/秒で数十回
+OK   止まったまま
+== 4 毎秒50回、300回で自動停止
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.0 MB/s (167 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+01-01 15:26:19.170  3857  3857 I Oregatling: start interval=100 points=1
+01-01 15:26:20.933  3857  3857 I Oregatling: hits=10 rate=8
+01-01 15:26:22.169  3857  3857 I Oregatling: hits=20 rate=8
+01-01 15:26:23.207  3857  3857 I Oregatling: hits=30 rate=10
+01-01 15:26:24.213  3857  3857 I Oregatling: hits=40 rate=10
+01-01 15:26:25.218  3857  3857 I Oregatling: hits=50 rate=10
+01-01 15:26:26.268  3857  3857 I Oregatling: hits=60 rate=10
+01-01 15:26:27.404  3857  3857 I Oregatling: hits=70 rate=9
+01-01 15:26:28.709  3857  3857 I Oregatling: hits=80 rate=8
+01-01 15:26:29.823  3857  3857 I Oregatling: hits=90 rate=9
+01-01 15:26:30.763  3857  3857 I Oregatling: hits=100 rate=11
+FAIL 300回で停止
+FAIL 300回届いた
+== 5 時間で停止＋ばらつき
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.2 MB/s (170 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+01-01 15:26:43.032  4437  4437 I Oregatling: start interval=100 points=1
+01-01 15:26:44.292  4437  4437 I Oregatling: hits=10 rate=10
+01-01 15:26:45.286  4437  4437 I Oregatling: hits=20 rate=11
+01-01 15:26:46.298  4437  4437 I Oregatling: hits=30 rate=10
+01-01 15:26:47.297  4437  4437 I Oregatling: hits=40 rate=10
+01-01 15:26:48.298  4437  4437 I Oregatling: hits=50 rate=10
+test/emulator.sh: line 7: [: : integer expression expected
+FAIL 3秒で約30回
+== 6 音量ダウンで停止
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.2 MB/s (79 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+01-01 15:26:57.596  4778  4778 I Oregatling: start interval=100 points=1
+01-01 15:26:58.893  4778  4778 I Oregatling: hits=10 rate=10
+01-01 15:26:59.928  4778  4778 I Oregatling: hits=20 rate=10
+01-01 15:27:00.946  4778  4778 I Oregatling: hits=30 rate=10
+01-01 15:27:02.096  4778  4778 I Oregatling: hits=40 rate=9
+FAIL 音量ダウン
+== 7 ほかのアプリの上で複数の照準
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.2 MB/s (110 bytes in 0.000s)
+SELinux: Loaded file context from:
+		/system/etc/selinux/plat_file_contexts
+		/system_ext/etc/selinux/system_ext_file_contexts
+		/product/etc/selinux/product_file_contexts
+		/vendor/etc/selinux/vendor_file_contexts
+		/odm/etc/selinux/odm_file_contexts
+01-01 15:27:24.078  5082  5082 I Oregatling: start interval=100 points=3
+test/emulator.sh: line 7: [: : integer expression expected
+FAIL 3か所で連打
+== 落ちた記録
+OK   落ちていない
+RESULT 1
