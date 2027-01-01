@@ -4,7 +4,7 @@ Serving...
 All files should be loaded. Notifying the device.
 Performing Incremental Install
 Success
-Install command complete in 4073 ms
+Install command complete in 5255 ms
 == 1 補助オフの画面
 == 2 補助オンの画面
 /tmp/p.xml: 1 file pushed, 0 skipped. 0.7 MB/s (79 bytes in 0.000s)
@@ -13,25 +13,65 @@ SELinux: Loaded file context from:
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 == 3 毎秒10回、■で停止
-test/emulator.sh: line 7: [: : integer expression expected
+01-01 16:04:51.195  3749  3749 I Oregatling: start interval=100 points=1
+01-01 16:04:52.517  3749  3749 I Oregatling: hits=10 rate=10
+01-01 16:04:53.508  3749  3749 I Oregatling: hits=20 rate=11
+01-01 16:04:54.489  3749  3749 I Oregatling: hits=30 rate=11
+01-01 16:04:55.150  3749  3749 I Oregatling: stop fired=36 ms=3603
 FAIL 10回/秒で数十回
-FAIL 止まったまま
+OK   止まったまま
 == 4 毎秒50回、300回で自動停止
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.0 MB/s (167 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.7 MB/s (167 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
-FAIL 300回で停止
-FAIL 300回届いた
+01-01 16:05:12.053  4779  4779 I Oregatling: start interval=20 points=1
+01-01 16:05:12.606  4779  4779 I Oregatling: hits=10 rate=10
+01-01 16:05:12.811  4779  4779 I Oregatling: hits=20 rate=20
+01-01 16:05:13.065  4779  4779 I Oregatling: hits=30 rate=30
+01-01 16:05:13.268  4779  4779 I Oregatling: hits=40 rate=40
+01-01 16:05:13.550  4779  4779 I Oregatling: hits=50 rate=44
+01-01 16:05:13.739  4779  4779 I Oregatling: hits=60 rate=43
+01-01 16:05:13.988  4779  4779 I Oregatling: hits=70 rate=44
+01-01 16:05:14.236  4779  4779 I Oregatling: hits=80 rate=43
+01-01 16:05:14.495  4779  4779 I Oregatling: hits=90 rate=43
+01-01 16:05:14.700  4779  4779 I Oregatling: hits=100 rate=42
+01-01 16:05:14.967  4779  4779 I Oregatling: hits=110 rate=42
+01-01 16:05:15.168  4779  4779 I Oregatling: hits=120 rate=42
+01-01 16:05:15.462  4779  4779 I Oregatling: hits=130 rate=44
+01-01 16:05:15.655  4779  4779 I Oregatling: hits=140 rate=43
+01-01 16:05:15.907  4779  4779 I Oregatling: hits=150 rate=44
+01-01 16:05:16.089  4779  4779 I Oregatling: hits=160 rate=44
+01-01 16:05:16.342  4779  4779 I Oregatling: hits=170 rate=48
+01-01 16:05:16.567  4779  4779 I Oregatling: hits=180 rate=46
+01-01 16:05:16.788  4779  4779 I Oregatling: hits=190 rate=46
+01-01 16:05:16.975  4779  4779 I Oregatling: hits=200 rate=46
+01-01 16:05:17.229  4779  4779 I Oregatling: hits=210 rate=47
+01-01 16:05:17.435  4779  4779 I Oregatling: hits=220 rate=50
+01-01 16:05:17.726  4779  4779 I Oregatling: hits=230 rate=44
+01-01 16:05:17.920  4779  4779 I Oregatling: hits=240 rate=45
+01-01 16:05:18.253  4779  4779 I Oregatling: hits=250 rate=39
+01-01 16:05:18.421  4779  4779 I Oregatling: hits=260 rate=41
+01-01 16:05:18.666  4779  4779 I Oregatling: hits=270 rate=44
+01-01 16:05:18.945  4779  4779 I Oregatling: hits=280 rate=40
+01-01 16:05:19.135  4779  4779 I Oregatling: hits=290 rate=46
+01-01 16:05:19.333  4779  4779 I Oregatling: hits=300 rate=46
+01-01 16:05:19.341  4779  4779 I Oregatling: stop fired=300 ms=6937
+OK   300回で停止
+OK   300回届いた
 == 5 時間で停止＋ばらつき
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.1 MB/s (170 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.7 MB/s (170 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
-test/emulator.sh: line 7: [: : integer expression expected
-FAIL 3秒で約30回
+01-01 16:05:34.851  5190  5190 I Oregatling: start interval=100 points=1
+01-01 16:05:36.065  5190  5190 I Oregatling: hits=10 rate=10
+01-01 16:05:37.117  5190  5190 I Oregatling: hits=20 rate=10
+01-01 16:05:38.179  5190  5190 I Oregatling: hits=30 rate=10
+01-01 16:05:38.199  5190  5190 I Oregatling: stop fired=30 ms=2998
+OK   3秒で約30回
 == 6 音量ダウンで停止
 /tmp/p.xml: 1 file pushed, 0 skipped. 0.8 MB/s (79 bytes in 0.000s)
 SELinux: Loaded file context from:
@@ -39,23 +79,30 @@ SELinux: Loaded file context from:
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 key device /dev/input/event1
-FAIL 音量ダウン
+01-01 16:05:49.704  5763  5763 I Oregatling: start interval=100 points=1
+01-01 16:05:50.957  5763  5763 I Oregatling: hits=10 rate=10
+01-01 16:05:51.959  5763  5763 I Oregatling: hits=20 rate=10
+01-01 16:05:52.958  5763  5763 I Oregatling: hits=30 rate=11
+01-01 16:05:53.272  5763  5763 I Oregatling: stop fired=32 ms=3219
+OK   音量ダウン
 == 7 ほかのアプリの上で複数の照準
-/tmp/p.xml: 1 file pushed, 0 skipped. 1.6 MB/s (110 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 1.5 MB/s (110 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
-FAIL 3か所で連打
+01-01 16:06:12.763  6051  6051 I Oregatling: start interval=100 points=3
+01-01 16:06:17.451  6051  6051 I Oregatling: stop fired=40 ms=4333
+OK   3か所で連打
 == 8 ■で必ず止まるか 間隔100 押し方hw
-/tmp/p.xml: 1 file pushed, 0 skipped. 1.5 MB/s (146 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.2 MB/s (146 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
 		/vendor/etc/selinux/vendor_file_contexts
 OK   ■で停止 20/20
 == 8 ■で必ず止まるか 間隔20 押し方hw
-/tmp/p.xml: 1 file pushed, 0 skipped. 2.1 MB/s (145 bytes in 0.000s)
+/tmp/p.xml: 1 file pushed, 0 skipped. 2.4 MB/s (145 bytes in 0.000s)
 SELinux: Loaded file context from:
 		/system/etc/selinux/plat_file_contexts
 		/system_ext/etc/selinux/system_ext_file_contexts
