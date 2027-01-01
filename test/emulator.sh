@@ -17,7 +17,7 @@ adb install -r build/oregatling.apk
 phase() { # $1 = 設定
   adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null
   local dir=/data/data/$PKG/shared_prefs own; own=$(adb shell stat -c %U /data/data/$PKG)
-  printf '<?xml version="1.0" encoding="utf-8"?><map><string name="now">%s</string></map>' "${1//\"/&quot;}" > /tmp/p.xml
+  printf '<?xml version="1.0" encoding="utf-8"?><map><string name="now">%s</string></map>' "$(sed 's/"/\&quot;/g' <<<"$1")" > /tmp/p.xml
   adb shell mkdir -p $dir; adb push /tmp/p.xml $dir/gatling.xml >/dev/null
   adb shell chown -R $own:$own $dir; adb shell restorecon -R $dir
   adb shell settings put secure enabled_accessibility_services $SVC; adb shell settings put secure accessibility_enabled 1
@@ -41,13 +41,27 @@ phase '{"interval":100,"jitter":30,"stop":2,"stopSeconds":3}'; adb shell am star
 adb shell input tap $PX $PY; sleep 6; logs; check "3秒で約30回" '[ "$(fired)" -ge 24 ] && [ "$(fired)" -le 34 ]'
 echo "== 6 音量ダウンで停止"
 phase '{}'; adb shell am start -W -n $PKG/.TryActivity >/dev/null; sleep 3
-adb shell input tap $PX $PY; sleep 3; adb shell input keyevent 25; sleep 1; logs; check "音量ダウン" '[ -n "$(fired)" ]'
+adb shell input tap $PX $PY; sleep 3; adb emu event send EV_KEY:KEY_VOLUMEDOWN:1 EV_KEY:KEY_VOLUMEDOWN:0; sleep 2; logs; check "音量ダウン" '[ -n "$(fired)" ]'
 echo "== 7 ほかのアプリの上で複数の照準"
 phase '{"points":[[300,1200]]}'; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
 adb shell input tap $((W/2)) $((H - $(dp 24) - $(dp 44))); sleep 3; shot 8_overlay
 for i in 1 2; do adb shell input tap $PX $((PY + $(dp 48))); sleep 1; done
 adb shell input swipe $((300 + $(dp 28))) $((1200 + $(dp 28))) $((W/2)) $((H/2)) 400; sleep 1; shot 9_three
-adb shell input tap $PX $PY; sleep 4; shot 10_three_fire; adb shell input tap $PX $PY; sleep 1; logs
+adb shell input tap $PX $PY; sleep 4; shot 10_three_fire; adb shell input tap $PX $PY; sleep 3; logs
 check "3か所で連打" 'logs | grep -q "points=3" && [ "$(fired)" -ge 20 ]'
+touchhw() { adb emu event mouse $1 $2 0 1 >/dev/null; sleep .08; adb emu event mouse $1 $2 0 0 >/dev/null; }
+for iv in 100 20; do for how in input hw; do
+  echo "== 8 ■で必ず止まるか 間隔$iv 押し方$how"
+  phase "{\"interval\":$iv,\"points\":[[300,1200],[500,1300]]}"; adb shell am start -W -n $PKG/.MainActivity >/dev/null; sleep 3
+  adb shell input tap $((W/2)) $((H - $(dp 24) - $(dp 44))); sleep 3
+  good=0
+  for i in $(seq 1 12); do
+    adb shell input tap $PX $PY; sleep 1.$((i * 7 % 10))
+    n=$(logs | grep -c 'stop fired'); if [ $how = hw ]; then touchhw $PX $PY; else adb shell input tap $PX $PY; fi
+    sleep 1.5; m=$(logs | grep -c 'stop fired')
+    if [ "$m" -gt "$n" ]; then good=$((good+1)); else echo "  $i 回目で止まらず"; adb shell input tap $PX $PY; sleep 2; echo "  もう一度押した後: $(logs | tail -1)"; fi
+  done
+  check "■で停止 $good/12" '[ $good = 12 ]'
+done; done
 echo "== 落ちた記録"; adb logcat -d -b crash | tail -30; check "落ちていない" '! adb logcat -d -b crash | grep -q oregatling'
 echo "RESULT $FAIL"; sleep 1; exit $FAIL

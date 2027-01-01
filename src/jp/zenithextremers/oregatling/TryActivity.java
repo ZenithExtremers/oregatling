@@ -64,16 +64,22 @@ public final class TryActivity extends Activity {
         if (hits % 10 == 0) Log.i(GatlingService.TAG, "hits=" + hits + " rate=" + n);
     }
 
-    @Override public void onWindowFocusChanged(boolean has) {
-        super.onWindowFocusChanged(has);
-        GatlingService s = GatlingService.self;
-        if (!has || s == null || s.visible()) return;
-        View v = getWindow().getDecorView();
-        s.show(new int[]{v.getWidth() / 2, v.getHeight() * 3 / 5});
-    }
+    /** 補助の接続や画面の準備が遅れても照準が出るように、表示中は見張る。 */
+    private final Runnable watch = new Runnable() {
+        @Override public void run() {
+            View v = getWindow().getDecorView();
+            GatlingService s = GatlingService.self;
+            if (s != null && !s.visible() && v.getWidth() > 0 && hasWindowFocus())
+                s.show(new int[]{v.getWidth() / 2, v.getHeight() * 3 / 5});
+            big.postDelayed(this, 250);
+        }
+    };
+
+    @Override protected void onResume() { super.onResume(); big.post(watch); }
 
     @Override protected void onPause() {
         super.onPause();
+        big.removeCallbacks(watch);
         if (GatlingService.self != null) GatlingService.self.hideIfTrying();
     }
 }
